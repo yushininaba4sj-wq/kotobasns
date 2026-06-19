@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# kotobasns
 
-## Getting Started
+**Quippy** — 言葉のSNSプロトタイプ。
 
-First, run the development server:
+## デモ
+
+- ローカル: `quippy.html` をブラウザで開く
+- 本番: Vercel にデプロイ後、`/` から Quippy が表示される
 
 ```bash
+open quippy.html
+# または
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# → http://localhost:3000 （/quippy.html にリダイレクト）
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## コンセプト
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| 時間帯 | 体験 |
+|--------|------|
+| **昼** | ラフなお題1つ + タイムライン |
+| **夜** | 深いお題2つ（通知で届く） |
+| **つぶやき** | 12時間だけ見えるラフな一言（振り返りには残る） |
+| **カプセル** | 自分が思ったことを封じる |
+| **振り返り** | 過去の言葉アーカイブ |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+夜モードは 18:00〜6:00 に自動切替。
 
-## Learn More
+状態は `localStorage`（`quippy_v4`）。
 
-To learn more about Next.js, take a look at the following resources:
+## デプロイ
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### GitHub
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+git push -u origin main
+```
 
-## Deploy on Vercel
+### Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npx vercel --prod
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`public/quippy.html` を `/` から表示するよう Next.js のリダイレクトを設定済み。
