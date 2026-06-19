@@ -4,8 +4,9 @@
 
 ## デモ
 
+- **本番:** https://kotobasns.vercel.app
+- **GitHub:** https://github.com/yushininaba4sj-wq/kotobasns
 - ローカル: `quippy.html` をブラウザで開く
-- 本番: Vercel にデプロイ後、`/` から Quippy が表示される
 
 ```bash
 open quippy.html
